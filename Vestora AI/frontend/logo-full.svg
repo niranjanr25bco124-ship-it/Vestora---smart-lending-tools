@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Vestora">
+  <defs>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="30" y2="50">
+      <stop offset="0" stop-color="#2a5bff"/>
+      <stop offset="1" stop-color="#27b6e0"/>
+    </linearGradient>
+    <linearGradient id="o" gradientUnits="userSpaceOnUse" x1="26" y1="48" x2="52" y2="12">
+      <stop offset="0" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#ffc15c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#ffffff" stroke="#dfe8f3"/>
+  <path d="M15 17 L29 47" stroke="url(#b)" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M27 45 L47 16" stroke="url(#o)" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.93"/>
+  <path d="M38 14 H49 V25" stroke="url(#o)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="78" y="43" font-family="Urbanist, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="800" fill="#0c1d3d">Vestora</text>
+</svg>

@@ -1,0 +1,3 @@
+# Libraries for Vestora. Install with:  pip install -r requirements.txt
+fastapi
+uvicorn

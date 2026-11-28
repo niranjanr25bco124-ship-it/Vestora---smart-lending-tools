@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vestora - Smart lending tools</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <!-- Fonts are optional. If you are offline, the page uses Segoe UI instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved theme before the page is drawn, so there is no white flash -->
+  <script>
+    try { if (localStorage.getItem("vestora-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- ICON SET: every icon on the page is defined once here and reused with <use> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-blue" gradientUnits="userSpaceOnUse" x1="10" y1="12" x2="30" y2="50">
+        <stop offset="0" stop-color="#2a5bff"/><stop offset="1" stop-color="#27b6e0"/>
+      </linearGradient>
+      <linearGradient id="lg-orange" gradientUnits="userSpaceOnUse" x1="26" y1="48" x2="52" y2="12">
+        <stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffc15c"/>
+      </linearGradient>
+    </defs>
+
+    <!-- The Vestora logo mark: a V whose right side rises like a growth arrow -->
+    <symbol id="logo-mark" viewBox="0 0 64 64">
+      <path d="M15 17 L29 47" stroke="url(#lg-blue)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M27 45 L47 16" stroke="url(#lg-orange)" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.93"/>
+      <path d="M38 14 H49 V25" stroke="url(#lg-orange)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V6L12 3z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l3.6-4.8"/><circle cx="12" cy="17" r="1.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8L11 3z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18"/><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M16 13.5h2"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2.2h5c0-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.5-.8-1.5-1.2-2.8-1.2-1.6 0-2.6.8-2.6 1.9 0 2.7 5.4 1.3 5.4 4 0 1.1-1.1 1.9-2.8 1.9-1.3 0-2.4-.5-2.9-1.4M12 6.2V8M12 16v1.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3.4-5.5 7-5.5s6.4 1.9 7 5.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  </svg>
+
+  <!-- Blue-teal glass waves with an orange glow. They sit behind everything. -->
+  <div class="aurora" aria-hidden="true">
+    <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="gw1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#5fd3ee" stop-opacity="0.12"/>
+        </linearGradient>
+        <linearGradient id="gw2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7fe0f2" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
+        </linearGradient>
+        <linearGradient id="gr1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.15"/>
+          <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.7"/>
+          <stop offset="1" stop-color="#b9f0ff" stop-opacity="0.2"/>
+        </linearGradient>
+        <radialGradient id="og" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="#ff8a1f" stop-opacity="0.95"/>
+          <stop offset="0.6" stop-color="#ff9a3c" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <g class="wave w1"><path d="M-60 420 C 220 140, 520 90, 760 290 S 1180 560, 1500 220 L1500 -60 L-60 -60 Z" fill="url(#gw1)"/></g>
+      <g class="wave w2"><path d="M-40 300 C 300 40, 700 120, 900 330 S 1250 420, 1500 120" fill="none" stroke="url(#gr1)" stroke-width="64" stroke-linecap="round" filter="url(#soft)"/></g>
+      <g class="wave w3"><path d="M200 720 C 380 440, 640 400, 820 490 S 1120 650, 1500 540 L1500 780 L200 780 Z" fill="url(#gw2)"/></g>
+      <g class="wave w4"><circle cx="520" cy="560" r="250" fill="url(#og)" filter="url(#soft)"/></g>
+    </svg>
+  </div>
+
+  <div class="app">
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar glass">
+      <a class="brand" href="/" aria-label="Vestora home">
+        <span class="logo"><svg class="logo-draw" viewBox="0 0 64 64" aria-hidden="true">
+          <path class="l1" pathLength="1" d="M15 17 L29 47" stroke="url(#lg-blue)" stroke-width="9"/>
+          <path class="l2" pathLength="1" d="M27 45 L47 16" stroke="url(#lg-orange)" stroke-width="9"/>
+          <path class="l3" pathLength="1" d="M38 14 H49 V25" stroke="url(#lg-orange)" stroke-width="5"/>
+        </svg></span>
+        <span class="brand-text"><b>Vestora</b><small>Smart lending tools</small></span>
+      </a>
+
+      <nav class="menu" aria-label="Modules">
+        <button class="tab" data-target="eligibility" aria-current="true"
+                data-title="Smart Loan Eligibility Checker"
+                data-lead="Tests your details against five common lender rules and shows which ones you pass.">
+          <span class="tab-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+          <span class="tab-text">Smart Loan Eligibility Checker<small>Can I get this loan?</small></span>
+        </button>
+        <button class="tab" data-target="emi"
+                data-title="AI EMI &amp; Repayment Planner"
+                data-lead="See your monthly EMI, the total interest, and how an extra payment each month ends the loan sooner.">
+          <span class="tab-ico"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span>
+          <span class="tab-text">AI EMI &amp; Repayment Planner<small>What will I pay each month?</small></span>
+        </button>
+        <button class="tab" data-target="risk"
+                data-title="AI Credit Risk Analyzer"
+                data-lead="Get a risk score from 0 (very safe) to 100 (very risky) and see which factors push it up.">
+          <span class="tab-ico"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+          <span class="tab-text">AI Credit Risk Analyzer<small>How risky is my profile?</small></span>
+        </button>
+        <button class="tab" data-target="recommend"
+                data-title="Smart Loan Recommendation System"
+                data-lead="Compares five sample loan types with your goal and profile, then ranks them from best to worst fit.">
+          <span class="tab-ico"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+          <span class="tab-text">Smart Loan Recommendation System<small>Which loan fits me best?</small></span>
+        </button>
+      </nav>
+
+      <div class="side-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>Vestora is a college project. Interest rates and loan rules are samples, not real bank offers, and results are not financial advice.</p>
+      </div>
+    </aside>
+
+    <!-- ============ Main content ============ -->
+    <div class="content">
+
+      <!-- Scrolling strip. script.js fills it with the sample rates from the backend. -->
+      <div class="ticker" aria-label="Sample loan information">
+        <div class="ticker-track" id="ticker-track">
+          <span class="ticker-set"><span>Vestora sample lending tools</span><span>Check eligibility</span><span>Plan your EMI</span><span>Analyze credit risk</span><span>Compare sample loans</span></span>
+        </div>
+      </div>
+
+      <header class="top">
+        <div class="top-text">
+          <p class="hello">Welcome to Vestora</p>
+          <h1 id="page-title">Smart Loan Eligibility Checker</h1>
+          <p class="lead" id="page-lead">Tests your details against five common lender rules and shows which ones you pass.</p>
+        </div>
+
+        <!-- Floating loan card. It updates after every calculation. -->
+        <div class="float">
+          <div class="hero-card" aria-label="Your latest loan numbers">
+            <span class="shine" aria-hidden="true"></span>
+            <div class="hc-top">
+              <span class="hc-brand">Vestora</span>
+              <span class="hc-chip" aria-hidden="true"></span>
+            </div>
+            <p class="hc-label">Loan amount</p>
+            <p class="hc-amount" id="hc-amount" data-value="800000">₹8,00,000</p>
+            <div class="hc-row">
+              <div><span>Monthly EMI</span><b id="hc-emi" data-value="17394">₹17,394</b></div>
+              <div><span>Latest result from</span><b id="hc-src">Sample loan</b></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+
+        <!-- ============ Module 1: Eligibility ============ -->
+        <section class="module" id="eligibility">
+          <div class="module-grid">
+            <div class="left">
+            <form class="panel glass rise" data-endpoint="/api/eligibility" data-render="eligibility" data-label="Eligibility checker">
+              <div class="panel-head"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><h2>Your details</h2></div>
+              <div class="row2">
+                <div class="field">
+                  <label for="e-age">Age</label>
+                  <input id="e-age" name="age" type="number" min="18" max="80" value="30" required>
+                </div>
+                <div class="field">
+                  <label for="e-emp">Work type</label>
+                  <select id="e-emp" name="employment">
+                    <option value="salaried">Salaried</option>
+                    <option value="self-employed">Self-employed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="e-income">Monthly income (₹)</label>
+                <input id="e-income" name="monthly_income" type="number" min="1" value="60000" required>
+              </div>
+              <div class="field">
+                <label for="e-emi">EMIs you already pay each month (₹)</label>
+                <input id="e-emi" name="existing_emi" type="number" min="0" value="5000" required>
+              </div>
+              <div class="field">
+                <label for="e-score">Credit score</label>
+                <input id="e-score" name="credit_score" type="number" min="300" max="900" value="740" required>
+                <span class="hint">Between 300 and 900. Higher is better.</span>
+              </div>
+              <div class="field">
+                <label for="e-amount">Loan amount (₹)</label>
+                <input id="e-amount" name="loan_amount" type="number" min="1" value="800000" required>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="e-years">Loan period (years)</label>
+                  <input id="e-years" name="tenure_years" type="number" min="1" max="30" step="0.5" value="5" required>
+                </div>
+                <div class="field">
+                  <label for="e-rate">Interest rate (% a year)</label>
+                  <input id="e-rate" name="interest_rate" type="number" min="0" max="40" step="0.1" value="11" required>
+                </div>
+              </div>
+              <button class="primary" type="submit"><span>Check eligibility</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+              <div class="card extra rise" style="--d:.1s">
+                <h3>Try an example</h3>
+                <p class="hint">One click fills the form and shows the answer.</p>
+                <div class="examples">
+                    <button type="button" class="example" data-values="{&quot;age&quot;: 30, &quot;employment&quot;: &quot;salaried&quot;, &quot;monthly_income&quot;: 120000, &quot;existing_emi&quot;: 0, &quot;credit_score&quot;: 800, &quot;loan_amount&quot;: 500000, &quot;tenure_years&quot;: 5, &quot;interest_rate&quot;: 10.5}">Strong profile<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;age&quot;: 30, &quot;employment&quot;: &quot;salaried&quot;, &quot;monthly_income&quot;: 40000, &quot;existing_emi&quot;: 18000, &quot;credit_score&quot;: 720, &quot;loan_amount&quot;: 800000, &quot;tenure_years&quot;: 5, &quot;interest_rate&quot;: 11}">Heavy existing EMIs<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;age&quot;: 28, &quot;employment&quot;: &quot;self-employed&quot;, &quot;monthly_income&quot;: 50000, &quot;existing_emi&quot;: 5000, &quot;credit_score&quot;: 520, &quot;loan_amount&quot;: 600000, &quot;tenure_years&quot;: 5, &quot;interest_rate&quot;: 13}">Low credit score<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="card extra rise" style="--d:.18s">
+                <h3>How it works</h3>
+                <ol class="steps"><li>Enter your income, EMIs and the loan you want.</li><li>Vestora tests them against five sample lender rules.</li><li>You see which rules you pass and the most you could borrow.</li></ol>
+              </div>
+            </div>
+            <div class="right">
+            <div class="result" aria-live="polite">
+              <div class="card empty rise"><span class="empty-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><p>Fill in the form and press Check eligibility. Your answer appears here.</p></div>
+            </div>
+              <div class="card good-to-know rise" style="--d:.22s">
+                <h3>Good to know</h3>
+                <dl><div><dt>EMI</dt><dd>The fixed amount you repay every month.</dd></div><div><dt>Income going to EMIs</dt><dd>All your EMIs divided by monthly income. The limit here is 50%.</dd></div><div><dt>Credit score</dt><dd>Runs from 300 to 900. Higher is better.</dd></div></dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Module 2: EMI planner ============ -->
+        <section class="module" id="emi" hidden>
+          <div class="module-grid">
+            <div class="left">
+            <form class="panel glass rise" data-endpoint="/api/emi" data-render="emi" data-label="EMI planner">
+              <div class="panel-head"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-coin"/></svg></span><h2>Loan details</h2></div>
+              <div class="field">
+                <label for="m-amount">Loan amount (₹)</label>
+                <input id="m-amount" name="loan_amount" type="number" min="1" value="800000" required>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="m-rate">Interest rate (% a year)</label>
+                  <input id="m-rate" name="interest_rate" type="number" min="0" max="40" step="0.1" value="11" required>
+                </div>
+                <div class="field">
+                  <label for="m-years">Loan period (years)</label>
+                  <input id="m-years" name="tenure_years" type="number" min="1" max="30" step="0.5" value="5" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="m-extra">Extra payment each month (₹)</label>
+                <input id="m-extra" name="extra_monthly" type="number" min="0" value="0" required>
+                <span class="hint">Leave at 0 to see the normal plan. Try 5000 to see how much you save.</span>
+              </div>
+              <button class="primary" type="submit"><span>Plan my repayment</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+              <div class="card extra rise" style="--d:.1s">
+                <h3>Try an example</h3>
+                <p class="hint">One click fills the form and shows the answer.</p>
+                <div class="examples">
+                    <button type="button" class="example" data-values="{&quot;loan_amount&quot;: 800000, &quot;interest_rate&quot;: 11, &quot;tenure_years&quot;: 5, &quot;extra_monthly&quot;: 0}">Normal plan<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;loan_amount&quot;: 800000, &quot;interest_rate&quot;: 11, &quot;tenure_years&quot;: 5, &quot;extra_monthly&quot;: 5000}">Pay ₹5,000 extra<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;loan_amount&quot;: 3000000, &quot;interest_rate&quot;: 8.5, &quot;tenure_years&quot;: 20, &quot;extra_monthly&quot;: 0}">Long home loan<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="card extra rise" style="--d:.18s">
+                <h3>How it works</h3>
+                <ol class="steps"><li>Enter the amount, interest rate and loan period.</li><li>Vestora works out the monthly EMI and total interest.</li><li>Charts show how the balance falls year by year.</li></ol>
+              </div>
+            </div>
+            <div class="right">
+            <div class="result" aria-live="polite">
+              <div class="card empty rise"><span class="empty-ico"><svg class="ico" aria-hidden="true"><use href="#i-calc"/></svg></span><p>Fill in the form and press Plan my repayment. Your plan appears here.</p></div>
+            </div>
+              <div class="card good-to-know rise" style="--d:.22s">
+                <h3>Good to know</h3>
+                <dl><div><dt>Interest</dt><dd>Charged on the balance you still owe, so it is highest at the start.</dd></div><div><dt>Extra payment</dt><dd>Lowers the balance faster, which can end the loan sooner.</dd></div><div><dt>Longer period</dt><dd>Usually a smaller EMI, but more interest in total.</dd></div></dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Module 3: Credit risk ============ -->
+        <section class="module" id="risk" hidden>
+          <div class="module-grid">
+            <div class="left">
+            <form class="panel glass rise" data-endpoint="/api/risk" data-render="risk" data-label="Risk analyzer">
+              <div class="panel-head"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><h2>Your profile</h2></div>
+              <div class="field">
+                <label for="r-score">Credit score</label>
+                <input id="r-score" name="credit_score" type="number" min="300" max="900" value="700" required>
+                <span class="hint">Between 300 and 900. Higher is better.</span>
+              </div>
+              <div class="field">
+                <label for="r-income">Monthly income (₹)</label>
+                <input id="r-income" name="monthly_income" type="number" min="1" value="50000" required>
+              </div>
+              <div class="field">
+                <label for="r-emi">EMIs you already pay each month (₹)</label>
+                <input id="r-emi" name="existing_emi" type="number" min="0" value="8000" required>
+              </div>
+              <div class="field">
+                <label for="r-amount">Loan amount (₹)</label>
+                <input id="r-amount" name="loan_amount" type="number" min="1" value="600000" required>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="r-years">Loan period (years)</label>
+                  <input id="r-years" name="tenure_years" type="number" min="1" max="30" step="0.5" value="5" required>
+                </div>
+                <div class="field">
+                  <label for="r-rate">Interest rate (% a year)</label>
+                  <input id="r-rate" name="interest_rate" type="number" min="0" max="40" step="0.1" value="12" required>
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="r-missed">Missed payments (last 2 years)</label>
+                  <input id="r-missed" name="missed_payments" type="number" min="0" max="50" value="1" required>
+                </div>
+                <div class="field">
+                  <label for="r-job">Years in current job</label>
+                  <input id="r-job" name="job_years" type="number" min="0" max="60" step="0.5" value="3" required>
+                </div>
+              </div>
+              <button class="primary" type="submit"><span>Analyze my risk</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+              <div class="card extra rise" style="--d:.1s">
+                <h3>Try an example</h3>
+                <p class="hint">One click fills the form and shows the answer.</p>
+                <div class="examples">
+                    <button type="button" class="example" data-values="{&quot;credit_score&quot;: 820, &quot;monthly_income&quot;: 100000, &quot;existing_emi&quot;: 5000, &quot;loan_amount&quot;: 400000, &quot;tenure_years&quot;: 4, &quot;interest_rate&quot;: 10, &quot;missed_payments&quot;: 0, &quot;job_years&quot;: 7}">Careful borrower<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;credit_score&quot;: 700, &quot;monthly_income&quot;: 50000, &quot;existing_emi&quot;: 8000, &quot;loan_amount&quot;: 600000, &quot;tenure_years&quot;: 5, &quot;interest_rate&quot;: 12, &quot;missed_payments&quot;: 1, &quot;job_years&quot;: 3}">Average profile<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;credit_score&quot;: 560, &quot;monthly_income&quot;: 30000, &quot;existing_emi&quot;: 14000, &quot;loan_amount&quot;: 700000, &quot;tenure_years&quot;: 5, &quot;interest_rate&quot;: 15, &quot;missed_payments&quot;: 4, &quot;job_years&quot;: 0.5}">Stretched budget<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="card extra rise" style="--d:.18s">
+                <h3>How it works</h3>
+                <ol class="steps"><li>Enter your credit, income and payment history.</li><li>Vestora gives points for each risk factor.</li><li>The total is your score, with tips to improve it.</li></ol>
+              </div>
+            </div>
+            <div class="right">
+            <div class="result" aria-live="polite">
+              <div class="card empty rise"><span class="empty-ico"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span><p>Fill in the form and press Analyze my risk. Your score appears here.</p></div>
+            </div>
+              <div class="card good-to-know rise" style="--d:.22s">
+                <h3>Good to know</h3>
+                <dl><div><dt>Score</dt><dd>0 is very safe and 100 is very risky.</dd></div><div><dt>Missed payments</dt><dd>Paying every EMI on time helps your record.</dd></div><div><dt>Existing EMIs</dt><dd>Fewer EMIs leave more room in your monthly budget.</dd></div></dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Module 4: Recommendation ============ -->
+        <section class="module" id="recommend" hidden>
+          <div class="module-grid">
+            <div class="left">
+            <form class="panel glass rise" data-endpoint="/api/recommend" data-render="recommend" data-label="Recommendation">
+              <div class="panel-head"><span class="chip"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><h2>Your goal</h2></div>
+              <div class="field">
+                <label for="c-purpose">What is the loan for?</label>
+                <select id="c-purpose" name="purpose">
+                  <option value="personal">Personal needs</option>
+                  <option value="home">Buying a home</option>
+                  <option value="education">Education</option>
+                  <option value="vehicle">Buying a vehicle</option>
+                  <option value="business">Business</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-amount">Loan amount (₹)</label>
+                <input id="c-amount" name="loan_amount" type="number" min="1" value="300000" required>
+              </div>
+              <div class="field">
+                <label for="c-years">Loan period (years)</label>
+                <input id="c-years" name="tenure_years" type="number" min="1" max="30" step="0.5" value="3" required>
+              </div>
+              <div class="field">
+                <label for="c-income">Monthly income (₹)</label>
+                <input id="c-income" name="monthly_income" type="number" min="1" value="60000" required>
+              </div>
+              <div class="field">
+                <label for="c-emi">EMIs you already pay each month (₹)</label>
+                <input id="c-emi" name="existing_emi" type="number" min="0" value="5000" required>
+              </div>
+              <div class="field">
+                <label for="c-score">Credit score</label>
+                <input id="c-score" name="credit_score" type="number" min="300" max="900" value="740" required>
+              </div>
+              <button class="primary" type="submit"><span>Find my best loan</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </form>
+              <div class="card extra rise" style="--d:.1s">
+                <h3>Try an example</h3>
+                <p class="hint">One click fills the form and shows the answer.</p>
+                <div class="examples">
+                    <button type="button" class="example" data-values="{&quot;purpose&quot;: &quot;home&quot;, &quot;loan_amount&quot;: 2500000, &quot;tenure_years&quot;: 20, &quot;monthly_income&quot;: 100000, &quot;existing_emi&quot;: 5000, &quot;credit_score&quot;: 780}">Buying a home<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;purpose&quot;: &quot;education&quot;, &quot;loan_amount&quot;: 500000, &quot;tenure_years&quot;: 5, &quot;monthly_income&quot;: 45000, &quot;existing_emi&quot;: 0, &quot;credit_score&quot;: 720}">Education<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    <button type="button" class="example" data-values="{&quot;purpose&quot;: &quot;vehicle&quot;, &quot;loan_amount&quot;: 600000, &quot;tenure_years&quot;: 5, &quot;monthly_income&quot;: 60000, &quot;existing_emi&quot;: 5000, &quot;credit_score&quot;: 740}">Buying a vehicle<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <div class="card extra rise" style="--d:.18s">
+                <h3>How it works</h3>
+                <ol class="steps"><li>Choose what the loan is for and add your details.</li><li>Vestora compares five sample loan types.</li><li>They are ranked from best to worst fit.</li></ol>
+              </div>
+            </div>
+            <div class="right">
+            <div class="result" aria-live="polite">
+              <div class="card empty rise"><span class="empty-ico"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><p>Fill in the form and press Find my best loan. Your ranked list appears here.</p></div>
+            </div>
+              <div class="card good-to-know rise" style="--d:.22s">
+                <h3>Good to know</h3>
+                <dl><div><dt>Match points</dt><dd>More points mean a closer fit to your goal and profile.</dd></div><div><dt>Compare</dt><dd>Look at the interest rate as well as the monthly EMI.</dd></div><div><dt>Sample data</dt><dd>These are not real bank offers.</dd></div></dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <span class="moon"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="sun"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
